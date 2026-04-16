@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Poke Pulse</title>
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --muted: #b8b8b8;
+      --line: rgba(255,255,255,.18);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.02) 0,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      mix-blend-mode: screen;
+      opacity: .25;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      border-bottom: 2px solid var(--fg);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .title {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4.6rem);
+      line-height: .9;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .tagline {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+    .status-badge {
+      border: 1px solid var(--fg);
+      padding: 10px 12px;
+      min-width: 240px;
+      text-transform: uppercase;
+      font-size: .82rem;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--fg);
+      display: inline-block;
+      margin-right: 8px;
+      animation: blink 1s steps(1,end) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr .95fr;
+      gap: 16px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      padding: 16px;
+      min-height: 100%;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .subtle {
+      color: var(--muted);
+      font-size: .84rem;
+      margin: 8px 0 0;
+    }
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+    .item {
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+    .item:first-child { padding-top: 0; border-top: 0; }
+    .item-title {
+      font-size: 1rem;
+      margin: 0 0 4px;
+    }
+    .item-meta {
+      color: var(--muted);
+      font-size: .82rem;
+      margin: 0;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    @media (max-width: 860px) {
+      .masthead, .status-row { align-items: flex-start; flex-direction: column; }
+      .grid { grid-template-columns: 1fr; }
+      .status-badge { width: 100%; }
+    }
+  </style>
+</head>
+<body data-deployed-at="2026-04-16T19:16:00-04:00">
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <h1 class="title">Poke Pulse</h1>
+        <p class="tagline">brutalist monochrome status surface</p>
+      </div>
+      <div class="status-badge">
+        <div class="status-row"><span><span class="status-dot"></span><span id="live-status">online</span></span><span id="uptime">00:00:00</span></div>
+        <div class="subtle">site uptime, live</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>current status</h2>
+        <p class="metric" id="current-status">building pulse</p>
+        <p class="subtle">mode: execution / source: live build + notion memory</p>
+        <div class="item">
+          <p class="item-title">signal</p>
+          <p class="item-meta">minimal, terminal, white-on-black, no color</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>live uptime indicator</h2>
+        <p class="metric" id="uptime-big">00:00:00</p>
+        <p class="subtle">counting from deployment timestamp</p>
+        <div class="item">
+          <p class="item-title">deployment target</p>
+          <p class="item-meta">pulse.thealxlabs.ca</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>latest active recipes</h2>
+        <div class="stack" id="recipes"></div>
+      </article>
+
+      <article class="panel">
+        <h2>recent memory updates</h2>
+        <div class="stack" id="memories"></div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>source: notion / github</span>
+      <span>state: monochrome / terminal-aesthetic</span>
+      <span>single page / static</span>
+    </footer>
+  </main>
+
+  <script>
+    const recipes = [
+      {
+        title: 'identity_map.md',
+        meta: 'current objective, execution layers, boundary management · notion · updated Thu Apr 14 2026 18:32 UTC'
+      },
+      {
+        title: 'soul.md',
+        meta: 'durable execution charter · notion · updated Thu Apr 14 2026 18:03 UTC'
+      },
+      {
+        title: 'core_logic.md',
+        meta: 'execution loop, decision rules, verification · notion · updated Thu Apr 14 2026 18:31 UTC'
+      },
+      {
+        title: 'README.md',
+        meta: 'Poke turns intent into actions · notion · updated Wed Apr 15 2026 21:47 UTC'
+      }
+    ];
+
+    const memories = [
+      { title: 'Weekly Recap', meta: 'new memories / action items · notion · updated Thu Apr 16 2026 20:40 UTC' },
+      { title: 'Memory Database', meta: 'active memory hub · notion · updated Thu Apr 16 2026 20:40 UTC' },
+      { title: 'Projects', meta: 'memory view · notion · updated Thu Apr 16 2026 20:40 UTC' },
+      { title: 'School', meta: 'memory view · notion · updated Thu Apr 16 2026 20:40 UTC' },
+      { title: 'Havn', meta: 'memory view · notion · updated Thu Apr 16 2026 20:40 UTC' },
+      { title: 'Health', meta: 'memory view · notion · updated Thu Apr 16 2026 20:40 UTC' }
+    ];
+
+    function renderList(node, items) {
+      node.innerHTML = items.map(item => `
+        <div class="item">
+          <p class="item-title">${item.title}</p>
+          <p class="item-meta">${item.meta}</p>
+        </div>
+      `).join('');
+    }
+
+    function formatDuration(ms) {
+      const total = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(total / 3600)).padStart(2, '0');
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+      const s = String(total % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    const deployedAt = new Date(document.body.dataset.deployedAt);
+    const uptime = document.getElementById('uptime');
+    const uptimeBig = document.getElementById('uptime-big');
+    renderList(document.getElementById('recipes'), recipes);
+    renderList(document.getElementById('memories'), memories);
+
+    function tick() {
+      const value = formatDuration(Date.now() - deployedAt.getTime());
+      uptime.textContent = value;
+      uptimeBig.textContent = value;
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
